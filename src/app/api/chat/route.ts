@@ -6,7 +6,6 @@ import {
   toUIMessageStream,
   type UIMessage,
 } from "ai";
-import { getEngineHealth } from "@/lib/gonzo/health";
 import { getConfiguredProvider, getGonzoModel } from "@/lib/gonzo/model";
 import { buildGonzoSystemPrompt, extractUserTexts } from "@/lib/gonzo/persona";
 import { buildRetrievalQuery } from "@/lib/gonzo/retrieve";
@@ -124,8 +123,4 @@ export async function POST(req: Request) {
     console.error("Gonzo chat route failed:", error);
     return Response.json({ error: "Gonzo engine failure" }, { status: 500 });
   }
-}
-
-export async function GET() {
-  return Response.json(getEngineHealth());
 }
